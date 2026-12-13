@@ -1,0 +1,38 @@
+site_name: Balerica AI | Terraform Foundations
+site_url: https://balericaai.github.io/tf_demo/
+repo_url: https://github.com/BalericaAI/tf_demo
+repo_name: BalericaAI/tf_demo
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+nav:
+  - Home: index.md
+  - Google Cloud:
+      - Learning path: gcp/index.md
+  - AWS:
+      - Learning path: aws/index.md
+      - Class 5 runbook: aws/class5.md
+  - State and safety: safety.md
