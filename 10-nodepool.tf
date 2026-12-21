@@ -3,13 +3,20 @@
 #}
 
 resource "google_container_node_pool" "general" {
-  name       = "general"
-  cluster    = google_container_cluster.primary.id
-  node_count = 1
+  name    = "general"
+  cluster = google_container_cluster.primary.id
 
   management {
     auto_repair  = true
     auto_upgrade = true
+  }
+
+  # Project 10 runs nine namespaces of workloads (OpenBao, Keycloak, OPA,
+  # NGINX, MCP, two backends, probes) that cannot tolerate the spot taint,
+  # so the general pool scales instead of pinning everything to one node.
+  autoscaling {
+    min_node_count = 1
+    max_node_count = 3
   }
 
   node_config {
