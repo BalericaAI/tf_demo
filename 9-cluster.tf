@@ -12,6 +12,13 @@ resource "google_container_cluster" "primary" {
   monitoring_service = "monitoring.googleapis.com/kubernetes"
   networking_mode    = "VPC_NATIVE"
 
+  # Project 9/10 labs REQUIRE NetworkPolicy enforcement. Dataplane V2
+  # enforces NetworkPolicy natively (no Calico addon needed). Without this,
+  # every default-deny policy in the labs silently does nothing and the
+  # Gate01 preflight / Gate09 network matrix fail.
+  # NOTE: changing this on an existing cluster forces cluster recreation.
+  datapath_provider = "ADVANCED_DATAPATH"
+
   # node_locations = [
   #  "us-central1-a"
   # ]
@@ -53,9 +60,9 @@ resource "google_container_cluster" "primary" {
 }
 
 #   Jenkins use case
-  #   master_authorized_networks_config {
-  #     cidr_blocks {
-  #       cidr_block   = "10.0.0.0/18"
-  #       display_name = "private-subnet-w-jenkins"
-  #     }
-  #   }
+#   master_authorized_networks_config {
+#     cidr_blocks {
+#       cidr_block   = "10.0.0.0/18"
+#       display_name = "private-subnet-w-jenkins"
+#     }
+#   }
